@@ -36,6 +36,7 @@ const es = {
     notes: "notas de la versión",
     release: "Versión en GitHub",
     version: "Versión",
+    stack: "Tecnologías",
   },
   lightbox: { open: "Ver a pantalla completa", close: "Cerrar", prev: "Anterior", next: "Siguiente" },
   side: {
@@ -123,6 +124,7 @@ const en: Dictionary = {
     notes: "release notes",
     release: "GitHub release",
     version: "Version",
+    stack: "Tech stack",
   },
   lightbox: { open: "View full screen", close: "Close", prev: "Previous", next: "Next" },
   side: {

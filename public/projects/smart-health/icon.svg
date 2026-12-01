@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Smart Health">
+  <rect width="64" height="64" rx="16" fill="#0d1120"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15.25" fill="none" stroke="#5b7cff" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- A heartbeat trace over a pitch's halfway line. -->
+  <circle cx="32" cy="32" r="15" fill="none" stroke="#5b7cff" stroke-opacity="0.6" stroke-width="2"/>
+  <path d="M32 12v40" stroke="#5b7cff" stroke-opacity="0.6" stroke-width="2"/>
+  <path d="M10 33h12l4-9 6 18 5-14 3 5h14" fill="none" stroke="#eceae6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

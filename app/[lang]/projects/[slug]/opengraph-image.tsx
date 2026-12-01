@@ -26,7 +26,7 @@ export default async function Image({ params }: { params: Promise<{ lang: string
     kicker: lang === "en" ? "Project · Free download" : "Proyecto · Descarga gratuita",
     title: project.name,
     subtitle: project.tagline[lang],
-    footer: `${project.platforms[lang].join(" · ")} · ${project.licence}`,
+    footer: [...(project.platforms?.[lang] ?? []), project.licence].filter(Boolean).join(" · "),
     icon: `data:image/svg+xml;base64,${icon.toString("base64")}`,
   });
 }

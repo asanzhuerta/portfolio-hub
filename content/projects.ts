@@ -91,23 +91,31 @@ export type FeatureGroup = {
   image?: Screenshot;
 };
 
+export type ProjectLink = { label: Localized; href: string };
+
 export type Project = {
   slug: string;
   name: string;
+  /** Context above the name: course, research group. */
+  kicker?: Localized;
   tagline: Localized;
   /** One line under the tagline, for the card and the page. */
   summary: Localized;
   description: Localized<string[]>;
   features: FeatureGroup[];
-  requirements: Localized<string[]>;
+  /** Technologies, shown as chips on the project page. */
+  stack?: string[];
+  requirements?: Localized<string[]>;
   /** GitHub repository, "owner/name". */
   repo: string;
   /** Version shown on the card and the page. */
   version?: string;
-  /** Fixed download links; without them the page offers the latest release from the GitHub API. */
+  /** Fixed download links of a desktop app. */
   download?: { installer: string; release: string };
-  platforms: Localized<string[]>;
-  licence: string;
+  /** Other header buttons (live app, DOI, release); the first one is the primary button. */
+  links?: ProjectLink[];
+  platforms?: Localized<string[]>;
+  licence?: string;
   tags: Localized<string[]>;
   /** Square icon in public/, shown on the card and the project page. */
   icon: string;
@@ -119,6 +127,15 @@ export type Project = {
   /** Shown on the project page, below the requirements. */
   notice?: Localized;
 };
+
+/** A screenshot in public/projects/, the same in both languages. */
+const screenshot = (path: string, width: number, height: number, alt: Localized, caption: Localized): Screenshot => ({
+  src: { es: `/projects/${path}`, en: `/projects/${path}` },
+  width,
+  height,
+  alt,
+  caption,
+});
 
 type Shot = (typeof coverMakerShots)[number];
 const withText = (shot: Shot): Screenshot => ({ ...shot, ...coverMakerShotText[shot.name] });
@@ -236,6 +253,346 @@ export const projects: Project[] = [
       es: "Usa solo audio que tengas derecho a procesar. Los modelos de IA se descargan desde su origen tras aceptar su licencia; algunos son de uso no comercial.",
       en: "Only use audio you have the right to process. AI models are downloaded from their source after you accept their licence; some are for non-commercial use only.",
     },
+  },
+  {
+    slug: "kinestilistas",
+    icon: "/projects/kinestilistas/icon.svg",
+    name: "Kinestilistas",
+    kicker: { es: "Trabajo Fin de Grado · Universidad de Cádiz", en: "Bachelor's thesis · University of Cádiz" },
+    tagline: {
+      es: "Gestión comercial B2B para una distribuidora de peluquería",
+      en: "B2B sales platform for a professional haircare distributor",
+    },
+    summary: {
+      es: "Catálogo, pedidos, rutas, comunicaciones y fichas técnicas de salón en una sola aplicación web, con un espacio propio para administración, comerciales y salones.",
+      en: "Catalogue, orders, routes, communications and salon technical sheets in one web app, with its own space for admins, sales reps and salons.",
+    },
+    description: {
+      es: [
+        "Kinestilistas centraliza el trabajo diario entre una distribuidora de productos profesionales de peluquería, sus comerciales y los salones a los que vende. Sustituye hojas de cálculo, mensajes y papel por una aplicación con tres roles: la administración gestiona usuarios, catálogo, comunicaciones y auditoría; cada comercial planifica sus visitas y repartos, y cada salón hace sus pedidos y documenta sus servicios.",
+        "Es mi Trabajo Fin de Grado. La aplicación está desplegada y se puede instalar como PWA, y el repositorio incluye la memoria en LaTeX, las migraciones de la base de datos y las pruebas de cada módulo.",
+      ],
+      en: [
+        "Kinestilistas brings together the daily work between a distributor of professional haircare products, its sales reps and the salons it supplies. It replaces spreadsheets, messages and paper with an app built around three roles: admins manage users, the catalogue, communications and auditing; each sales rep plans their visits and deliveries; and each salon places orders and documents its services.",
+        "It is my bachelor's thesis. The app is deployed and installable as a PWA, and the repository includes the LaTeX report, the database migrations and the tests of each module.",
+      ],
+    },
+    features: [
+      {
+        title: { es: "Ventas y rutas", en: "Sales and routes" },
+        items: {
+          es: [
+            "Clientes asignados a cada comercial, visitas y agenda diaria.",
+            "Ruta del día sobre el mapa, con tiempos estimados y el margen que queda de jornada.",
+            "Pedidos con borradores, confirmación, pagos parciales e historial.",
+            "Repartos parciales con etiquetas QR, entregados por el comercial o por agencia.",
+          ],
+          en: [
+            "Clients assigned to each sales rep, visits and a daily agenda.",
+            "The day's route on a map, with estimated times and the time left in the working day.",
+            "Orders with drafts, confirmation, partial payments and history.",
+            "Partial deliveries with QR labels, handed over by the sales rep or a courier.",
+          ],
+        },
+      },
+      {
+        title: { es: "Catálogo y salón", en: "Catalogue and salon" },
+        items: {
+          es: [
+            "Catálogo por líneas y categorías, con formatos y documentación técnica.",
+            "Cartas de color y consulta de tonos por filas o por cartas.",
+            "Fichas técnicas de cada cliente del salón: servicios, fórmulas, productos usados y fotos del resultado.",
+            "Plantillas reutilizables para registrar un servicio en segundos.",
+          ],
+          en: [
+            "Catalogue by product line and category, with formats and technical documents.",
+            "Colour charts and shade lookup by row or by chart.",
+            "Technical sheets for each salon client: services, formulas, products used and photos of the result.",
+            "Reusable templates to record a service in seconds.",
+          ],
+        },
+      },
+      {
+        title: { es: "Comunicación y administración", en: "Communication and admin" },
+        items: {
+          es: [
+            "Promociones y descuentos por rango de cliente, avisos y formaciones.",
+            "Roles de administración, comercial y salón, con alta supervisada.",
+            "Auditoría de accesos y cambios, soporte, informes y límite de peticiones.",
+            "Aplicación instalable (PWA) y adaptada al móvil.",
+          ],
+          en: [
+            "Promotions and discounts by client tier, notices and training sessions.",
+            "Admin, sales rep and salon roles, with supervised sign-up.",
+            "Audit of sign-ins and changes, support, reports and rate limiting.",
+            "Installable (PWA) and mobile-friendly.",
+          ],
+        },
+      },
+    ],
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Auth.js", "PostgreSQL 16", "TypeORM", "Cloudinary", "Leaflet", "OSRM", "Netlify"],
+    repo: "asanzhuerta/kinestilistas",
+    links: [{ label: { es: "Ver la aplicación", en: "Open the app" }, href: "https://kinestilistas-tfg.netlify.app/" }],
+    platforms: { es: ["Web", "PWA"], en: ["Web", "PWA"] },
+    tags: { es: ["Next.js", "PostgreSQL", "PWA", "TFG"], en: ["Next.js", "PostgreSQL", "PWA", "Thesis"] },
+    screenshots: [
+      screenshot(
+        "kinestilistas/pedidos.webp",
+        1424,
+        900,
+        {
+          es: "Lista de pedidos de un comercial con su estado (confirmado, entregado, cobrado), el salón, el importe con promociones y el número de bultos.",
+          en: "A sales rep's list of orders with their status (confirmed, delivered, paid), the salon, the total with promotions and the number of packages.",
+        },
+        { es: "Pedidos: estado, cobro y reparto de cada pedido.", en: "Orders: status, payment and delivery of each order." },
+      ),
+      screenshot(
+        "kinestilistas/catalogo.webp",
+        1424,
+        900,
+        {
+          es: "Catálogo con tarjetas de producto que muestran la foto, la categoría, el formato y las unidades por caja.",
+          en: "Catalogue with product cards showing the photo, the category, the format and the units per box.",
+        },
+        { es: "Catálogo con formatos y documentación técnica.", en: "Catalogue with formats and technical documents." },
+      ),
+      screenshot(
+        "kinestilistas/coloracion.webp",
+        1440,
+        900,
+        {
+          es: "Consulta de coloración: una escala de tonos del 1 al 12 y las muestras disponibles de cada tono.",
+          en: "Colour lookup: a scale of levels from 1 to 12 and the swatches available for each level.",
+        },
+        { es: "Coloración: tonos por filas o por cartas.", en: "Colour: shades by row or by chart." },
+      ),
+      screenshot(
+        "kinestilistas/repartos.webp",
+        1440,
+        900,
+        {
+          es: "Preparación de repartos: un pedido pendiente a la izquierda y, a la derecha, el formulario para separar sus productos en un reparto con bultos y notas.",
+          en: "Delivery preparation: a pending order on the left and, on the right, the form to split its products into a delivery with packages and notes.",
+        },
+        { es: "Repartos parciales antes de planificar la visita.", en: "Partial deliveries before planning the visit." },
+      ),
+      screenshot(
+        "kinestilistas/ficha-tecnica.webp",
+        1440,
+        900,
+        {
+          es: "Ficha técnica de un cliente de prueba del salón, con sus datos, el último servicio y el formulario para registrar un servicio nuevo a partir de una plantilla.",
+          en: "Technical sheet of a test salon client, with their details, the last service and the form to record a new service from a template.",
+        },
+        { es: "Fichas técnicas de salón con historial y plantillas.", en: "Salon technical sheets with history and templates." },
+      ),
+    ],
+  },
+  {
+    slug: "aoi360",
+    icon: "/projects/aoi360/icon.svg",
+    name: "AOI360",
+    kicker: { es: "Investigación · Universidad de Cádiz", en: "Research · University of Cádiz" },
+    version: "1.0-pilot.2",
+    tagline: {
+      es: "Seguimiento ocular en vídeo 360° con realidad virtual",
+      en: "Eye tracking in 360° video with virtual reality",
+    },
+    summary: {
+      es: "Mide hacia dónde mira cada persona dentro de un vídeo 360° en realidad virtual, con áreas de interés dinámicas generadas con IA y analítica de fijaciones.",
+      en: "Measures where each person looks inside a 360° video in virtual reality, with AI-generated dynamic areas of interest and fixation analytics.",
+    },
+    description: {
+      es: [
+        "AOI360 es un sistema de investigación para estudiar la atención visual en vídeo 360°. Un modelo de detección marca en cada fotograma las áreas de interés (personas, animales, objetos) y, durante la sesión de realidad virtual, el visor registra la mirada y la asigna al área que se está mirando en ese momento.",
+        "Lo desarrollo con un equipo de investigación de la Universidad de Cádiz. El flujo completo se ha probado en un estudio piloto con ocho participantes, y esa versión está archivada en Zenodo con DOI para poder citarla.",
+      ],
+      en: [
+        "AOI360 is a research system for studying visual attention in 360° video. A detection model marks the areas of interest (people, animals, objects) in every frame and, during the virtual reality session, the headset records the gaze and maps it to the area being looked at.",
+        "I develop it with a research team at the University of Cádiz. The whole workflow has been tested in a pilot study with eight participants, and that version is archived on Zenodo with a DOI so it can be cited.",
+      ],
+    },
+    features: [
+      {
+        title: { es: "Preparar (Python)", en: "Prepare (Python)" },
+        items: {
+          es: [
+            "Detección con IA de las áreas de interés de cada fotograma del vídeo 360°.",
+            "Mapas de identificadores por color para saber al instante qué área se mira.",
+            "Comparativa de detectores y validación frente a anotación manual (IoU).",
+          ],
+          en: [
+            "AI detection of the areas of interest in every frame of the 360° video.",
+            "Colour-coded ID maps to tell instantly which area is being looked at.",
+            "Detector benchmark and validation against manual annotation (IoU).",
+          ],
+        },
+      },
+      {
+        title: { es: "Medir (Unity · OpenXR)", en: "Measure (Unity · OpenXR)" },
+        items: {
+          es: [
+            "Reproducción del vídeo 360° en el visor HTC VIVE Focus Vision.",
+            "Captura de la mirada con OpenXR, con la API de HTC VIVE como respaldo.",
+            "Proyección esférica de la mirada sobre el vídeo equirrectangular.",
+            "Exportación de cada fijación a CSV, con el diámetro de la pupila si está disponible.",
+          ],
+          en: [
+            "360° video playback on the HTC VIVE Focus Vision headset.",
+            "Gaze capture with OpenXR, with the HTC VIVE API as a fallback.",
+            "Spherical mapping of the gaze onto the equirectangular video.",
+            "Every fixation exported to CSV, with pupil diameter when available.",
+          ],
+        },
+      },
+      {
+        title: { es: "Analizar (Python)", en: "Analyse (Python)" },
+        items: {
+          es: [
+            "Resúmenes por participante, sesión, vídeo, área de interés y transiciones.",
+            "Control de calidad e inclusión de cada sesión.",
+            "Explorador HTML de las áreas con métricas de atención inicial y sostenida.",
+          ],
+          en: [
+            "Summaries by participant, session, video, area of interest and transition.",
+            "Quality and inclusion checks for every session.",
+            "HTML explorer of the areas with early and sustained attention metrics.",
+          ],
+        },
+      },
+    ],
+    stack: ["Unity", "C#", "OpenXR", "HTC VIVE Focus Vision", "Python", "Zenodo"],
+    repo: "asanzhuerta/aoi360-eye-tracking-system",
+    links: [
+      { label: { es: "Versión archivada (DOI)", en: "Archived release (DOI)" }, href: "https://doi.org/10.5281/zenodo.20486031" },
+      {
+        label: { es: "Versión en GitHub", en: "GitHub release" },
+        href: "https://github.com/asanzhuerta/aoi360-eye-tracking-system/releases/tag/v1.0-pilot.2",
+      },
+    ],
+    platforms: { es: ["Windows", "Realidad virtual"], en: ["Windows", "Virtual reality"] },
+    licence: "Apache-2.0",
+    tags: { es: ["RV", "eye tracking", "Unity", "IA"], en: ["VR", "eye tracking", "Unity", "AI"] },
+    screenshots: [],
+  },
+  {
+    slug: "smart-health",
+    icon: "/projects/smart-health/icon.svg",
+    name: "Smart Health",
+    kicker: { es: "Internet de las Cosas · Universidad de Cádiz", en: "Internet of Things · University of Cádiz" },
+    tagline: {
+      es: "Monitorización IoT de la salud de un equipo de fútbol",
+      en: "IoT health monitoring for a football team",
+    },
+    summary: {
+      es: "Once futbolistas con wearables simulados envían pulso, temperatura y movimiento por MQTT; una API en Node.js aplica las reglas de alerta y avisa al cuerpo médico en tiempo real.",
+      en: "Eleven footballers with simulated wearables send heart rate, temperature and movement over MQTT; a Node.js API applies the alert rules and warns the medical staff in real time.",
+    },
+    description: {
+      es: [
+        "Smart Health simula un partido o un entrenamiento: cada jugador lleva GPS, acelerómetro, giroscopio, pulsómetro, sensor de temperatura interna y plantillas de presión. Los datos pasan por un broker MQTT y una pasarela de Node-RED hasta una API REST, que los guarda en MongoDB, calcula el estado de cada jugador y lanza alertas como un golpe de calor o una sobrecarga.",
+        "El cuerpo médico lo sigue en un campograma en directo y en un panel desde el que confirma las alertas, interviene y pauta la readaptación. Es la práctica de la asignatura de Internet de las Cosas (curso 2026/27), hecha en equipo de dos.",
+      ],
+      en: [
+        "Smart Health simulates a match or a training session: each player wears GPS, an accelerometer, a gyroscope, a heart rate monitor, a core temperature sensor and pressure insoles. The data travels through an MQTT broker and a Node-RED gateway to a REST API, which stores it in MongoDB, works out each player's status and raises alerts such as heat stress or overload.",
+        "The medical staff follow it on a live pitch view and on a dashboard where they confirm alerts, step in and set return-to-play guidelines. It is the practical assignment of the Internet of Things course (2026/27), built by a team of two.",
+      ],
+    },
+    features: [
+      {
+        title: { es: "Sensores y transporte", en: "Sensors and transport" },
+        items: {
+          es: [
+            "Simulador de wearables en Node-RED para los once jugadores.",
+            "MQTT con Mosquitto, usuarios y listas de control de acceso.",
+            "Pasarela de Node-RED que envía a la API un lote de lecturas por segundo.",
+          ],
+          en: [
+            "Node-RED wearable simulator for all eleven players.",
+            "MQTT with Mosquitto, users and access control lists.",
+            "Node-RED gateway that sends the API one batch of readings per second.",
+          ],
+        },
+      },
+      {
+        title: { es: "API y alertas", en: "API and alerts" },
+        items: {
+          es: [
+            "API REST en Express con MongoDB, documentada con OpenAPI (Swagger) y con colección de Postman.",
+            "Reglas de alerta con umbrales por jugador: calor (ámbar y rojo) y sobrecarga.",
+            "Alertas de vuelta por MQTT (QoS 1) y telemetría en directo por WebSocket.",
+            "Sesiones con un resumen por jugador al cerrarlas, y tests de la API.",
+          ],
+          en: [
+            "Express REST API with MongoDB, documented with OpenAPI (Swagger) and a Postman collection.",
+            "Alert rules with per-player thresholds: heat (amber and red) and overload.",
+            "Alerts sent back over MQTT (QoS 1) and live telemetry over WebSocket.",
+            "Sessions with a per-player summary when they close, and API tests.",
+          ],
+        },
+      },
+      {
+        title: { es: "Paneles", en: "Dashboards" },
+        items: {
+          es: [
+            "Campograma en tiempo real: posiciones, fase de juego y semáforo de cada jugador.",
+            "Panel médico para confirmar alertas, intervenir y pautar la readaptación.",
+            "Laboratorio de simulación para forzar el pulso, la temperatura o la fase de juego.",
+          ],
+          en: [
+            "Real-time pitch view: positions, phase of play and each player's traffic light.",
+            "Medical dashboard to confirm alerts, step in and set return-to-play guidelines.",
+            "Simulation lab to force heart rate, temperature or the phase of play.",
+          ],
+        },
+      },
+    ],
+    stack: ["Node-RED", "MQTT", "Mosquitto", "Node.js", "Express", "MongoDB", "WebSocket", "OpenAPI", "Docker"],
+    repo: "asanzhuerta/Smart-Health",
+    platforms: { es: ["Web", "IoT"], en: ["Web", "IoT"] },
+    tags: { es: ["IoT", "MQTT", "Node.js", "MongoDB"], en: ["IoT", "MQTT", "Node.js", "MongoDB"] },
+    screenshots: [
+      screenshot(
+        "smart-health/campograma.webp",
+        1600,
+        1111,
+        {
+          es: "Campograma: los once jugadores sobre el campo con su número y su semáforo, los indicadores del equipo arriba y, a la derecha, la ficha del mediapunta con una alerta de calor.",
+          en: "Pitch view: the eleven players on the pitch with their number and traffic light, team indicators on top and, on the right, the attacking midfielder's card with a heat alert.",
+        },
+        { es: "Campograma en tiempo real con semáforo por jugador.", en: "Real-time pitch view with a traffic light per player." },
+      ),
+      screenshot(
+        "smart-health/dashboard-medico.webp",
+        1600,
+        1111,
+        {
+          es: "Panel médico: tarjetas de los once jugadores con pulso, temperatura y velocidad, una en rojo, y dos alertas de calor activas con los botones Enfriar y Confirmar.",
+          en: "Medical dashboard: cards for the eleven players with heart rate, temperature and speed, one in red, and two active heat alerts with Cool down and Confirm buttons.",
+        },
+        { es: "Panel médico: confirmar alertas e intervenir.", en: "Medical dashboard: confirm alerts and step in." },
+      ),
+      screenshot(
+        "smart-health/control-sensores.webp",
+        1300,
+        903,
+        {
+          es: "Control de sensores: selector de jugador del P1 al P11 y botones para forzar la temperatura y la frecuencia cardiaca que publica el simulador.",
+          en: "Sensor control: a player picker from P1 to P11 and buttons to force the temperature and heart rate the simulator publishes.",
+        },
+        { es: "Laboratorio de simulación para provocar alertas.", en: "Simulation lab to trigger alerts." },
+      ),
+      screenshot(
+        "smart-health/swagger.webp",
+        1600,
+        1111,
+        {
+          es: "Documentación interactiva de la API en Swagger, con los grupos Telemetría y Jugadores y sus rutas GET, POST y PUT.",
+          en: "Interactive API documentation in Swagger, with the Telemetry and Players groups and their GET, POST and PUT routes.",
+        },
+        { es: "API REST documentada con OpenAPI.", en: "REST API documented with OpenAPI." },
+      ),
+    ],
   },
 ];
 

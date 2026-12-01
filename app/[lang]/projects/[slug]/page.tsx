@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { DownloadButton } from "@/components/DownloadButton";
 import { Icon } from "@/components/Icon";
 import { Lightbox } from "@/components/Lightbox";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -87,6 +86,21 @@ function List({ index, title, items }: { index: string; title: string; items: st
   );
 }
 
+function Stack({ index, title, items }: { index: string; title: string; items: string[] }) {
+  return (
+    <section className="flex flex-col gap-8">
+      <SectionHeading index={index} title={title} />
+      <ul data-reveal className="flex flex-wrap gap-2">
+        {items.map((item) => (
+          <li key={item} className="rounded-full border border-line-strong bg-surface px-4 py-2 font-mono text-sm text-muted backdrop-blur-sm">
+            {item}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function Gallery({
   index,
   title,
@@ -105,6 +119,8 @@ function Gallery({
       <SectionHeading index={index} title={title} />
       <Lightbox
         labels={labels}
+        // The first screenshot spans both columns only when that leaves full rows.
+        featureFirst={shots.length % 2 === 1}
         images={shots.map((shot) => ({
           src: shot.src[lang],
           alt: shot.alt[lang],
@@ -118,6 +134,7 @@ function Gallery({
 }
 
 async function Downloads({ project }: { project: Project }) {
+  const lang = await getLang();
   const t = await getDict();
   const source = (
     <a href={`https://github.com/${project.repo}`} className={buttonSecondary}>
@@ -127,7 +144,11 @@ async function Downloads({ project }: { project: Project }) {
   if (!project.download) {
     return (
       <>
-        <DownloadButton repo={project.repo} />
+        {project.links?.map((link, i) => (
+          <a key={link.href} href={link.href} className={i === 0 ? buttonPrimary : buttonSecondary}>
+            {link.label[lang]} <Icon name="arrow" className="h-4 w-4 -rotate-45" />
+          </a>
+        ))}
         {source}
       </>
     );
@@ -155,7 +176,8 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
   const sections = [
     project.screenshots.length > 0 && "screenshots",
     "features",
-    "requirements",
+    project.stack && "stack",
+    project.requirements && "requirements",
   ].filter(Boolean);
   const index = (name: string) => String(sections.indexOf(name) + 1).padStart(2, "0");
 
@@ -164,6 +186,11 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
     <article className={`relative flex flex-col gap-24 pb-28 pt-16 sm:pt-24 ${project.theme === "theme-tape" ? `theme-tape ${tapeFonts}` : ""}`}>
       <header className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto]">
         <div className="flex flex-col gap-8">
+          {project.kicker && (
+            <p data-reveal className="font-mono text-xs uppercase tracking-widest text-accent">
+              {project.kicker[lang]}
+            </p>
+          )}
           <div data-reveal className="flex items-center gap-5">
             <Image
               src={project.icon}
@@ -183,7 +210,9 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
                   </span>
                 )}
                 <span>
-                  {project.platforms[lang].join(" · ")} · {t.project.licence} {project.licence}
+                  {[...(project.platforms?.[lang] ?? []), project.licence && `${t.project.licence} ${project.licence}`]
+                    .filter(Boolean)
+                    .join(" · ")}
                 </span>
               </p>
             </div>
@@ -224,7 +253,10 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
         <Gallery index={index("screenshots")} title={t.project.screenshots} shots={project.screenshots} lang={lang} labels={t.lightbox} />
       )}
       <Features index={index("features")} title={t.project.features} groups={project.features} lang={lang} />
-      <List index={index("requirements")} title={t.project.requirements} items={project.requirements[lang]} />
+      {project.stack && <Stack index={index("stack")} title={t.project.stack} items={project.stack} />}
+      {project.requirements && (
+        <List index={index("requirements")} title={t.project.requirements} items={project.requirements[lang]} />
+      )}
 
       {project.notice && (
         <p data-reveal className="max-w-3xl border-l-2 border-accent pl-5 text-sm leading-relaxed text-muted">
