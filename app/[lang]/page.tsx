@@ -151,7 +151,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               {/* A project can carry its own look (Cover_Maker: "Tape & Console", see globals.css). */}
               <Link
                 href={href(lang, `/projects/${project.slug}`)}
-                className={`${panel} group flex h-full flex-col gap-6 p-6 transition-colors hover:border-accent/60 ${project.theme === "theme-tape" ? `theme-tape ${tapeFonts}` : ""}`}
+                className={`${panel} group flex h-full flex-col gap-6 p-6 transition-colors hover:border-accent/60 ${project.theme ? `${project.theme} ${tapeFonts}` : ""}`}
               >
                 <div className="flex items-start justify-between gap-4">
                   <Image
@@ -166,6 +166,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                     {project.version && (
                       <span className="rounded border border-accent/50 bg-accent/10 px-2 py-0.5 font-mono text-xs text-accent">
                         <span className="sr-only">{t.project.version} </span>v{project.version}
+                      </span>
+                    )}
+                    {project.status && (
+                      <span className="rounded border border-accent/50 bg-accent/10 px-2 py-0.5 font-mono text-xs text-accent">
+                        {project.status[lang]}
                       </span>
                     )}
                     <Icon

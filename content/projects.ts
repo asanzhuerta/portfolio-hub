@@ -110,6 +110,8 @@ export type Project = {
   repo: string;
   /** Version shown on the card and the page. */
   version?: string;
+  /** Shown in place of the version while there is no release. */
+  status?: Localized;
   /** Fixed download links of a desktop app. */
   download?: { installer: string; release: string };
   /** Other header buttons (live app, DOI, release); the first one is the primary button. */
@@ -133,6 +135,15 @@ const screenshot = (path: string, width: number, height: number, alt: Localized,
   src: { es: `/projects/${path}`, en: `/projects/${path}` },
   width,
   height,
+  alt,
+  caption,
+});
+
+/** A picture of SwipeSort's mock-up, per language (`npm run swipesort` refreshes them). */
+const swipeSortShot = (name: string, alt: Localized, caption: Localized): Screenshot => ({
+  src: { es: `/projects/swipesort/${name}-es.webp`, en: `/projects/swipesort/${name}-en.webp` },
+  width: 1920,
+  height: 1200,
   alt,
   caption,
 });
@@ -252,6 +263,127 @@ export const projects: Project[] = [
     notice: {
       es: "Usa solo audio que tengas derecho a procesar. Los modelos de IA se descargan desde su origen tras aceptar su licencia; algunos son de uso no comercial.",
       en: "Only use audio you have the right to process. AI models are downloaded from their source after you accept their licence; some are for non-commercial use only.",
+    },
+  },
+  {
+    slug: "swipesort",
+    icon: "/projects/swipesort/logo.svg",
+    ogImage: "/projects/swipesort/og.png",
+    theme: "theme-deck",
+    name: "SwipeSort",
+    status: { es: "En desarrollo", en: "In development" },
+    tagline: {
+      es: "Ordena tu disco como si fuera Tinder",
+      en: "Sort your drive as if it were Tinder",
+    },
+    summary: {
+      es: "Una app de escritorio para vaciar carpetas desordenadas carta a carta, que avisa antes de que mover algo lo rompa. De código abierto y 100 % en local.",
+      en: "A desktop app to empty messy folders card by card, warning you before a move breaks something. Open source and 100 % local.",
+    },
+    description: {
+      es: [
+        "SwipeSort convierte una carpeta llena de cosas en una baraja. Cada archivo sale como una carta con su vista previa y lo que hace falta saber para decidir: de dónde vino, quién lo usa y si se podría recuperar. Con las flechas del teclado se queda, se mueve, se aparta o se deja para luego, y mientras tanto se va formando una estructura de carpetas con sentido.",
+        "La parte difícil es mover sin romper. Un proyecto de REAPER guarda la ruta de sus audios, incluso dentro del estado de los plugins; un acceso directo, un entorno de Python o un worktree de git también dependen de dónde está cada cosa. SwipeSort buscará esos vínculos, reparará los que pueda comprobar y bloqueará el resto explicando el motivo. Ahora mismo está en fase de diseño: la especificación está escrita y hay una maqueta que se puede probar.",
+      ],
+      en: [
+        "SwipeSort turns a cluttered folder into a deck. Each file comes up as a card with a preview and what you need to know to decide: where it came from, what uses it and whether you could get it back. With the arrow keys you keep it, move it, set it aside or leave it for later, and a folder structure that makes sense takes shape along the way.",
+        "The hard part is moving without breaking. A REAPER project stores the path of its audio files, even inside the state of its plugins; a shortcut, a Python environment or a git worktree also depend on where things are. SwipeSort will look for those links, repair the ones it can verify and block the rest, saying why. It is at the design stage: the specification is written and there is a mock-up you can try.",
+      ],
+    },
+    features: [
+      {
+        title: { es: "Decidir", en: "Decide" },
+        items: {
+          es: [
+            "Cuatro decisiones con las flechas, con botones o arrastrando la carta.",
+            "Vista previa de imágenes, documentos, audio, vídeo, tablaturas y proyectos.",
+            "Un proyecto entero es una sola carta; los archivos parecidos se agrupan.",
+            "Duplicados lado a lado, comparados por contenido.",
+          ],
+          en: [
+            "Four decisions with the arrow keys, with buttons or by dragging the card.",
+            "Previews of images, documents, audio, video, tabs and projects.",
+            "A whole project is a single card, and similar files are grouped.",
+            "Duplicates side by side, compared by content.",
+          ],
+        },
+      },
+      {
+        title: { es: "Mover sin romper", en: "Move without breaking" },
+        items: {
+          es: [
+            "Busca quién depende de cada archivo antes de moverlo.",
+            "Repara accesos directos, proyectos de REAPER y worktrees de git, y comprueba el resultado.",
+            "Lo que no puede comprobar no se mueve, y explica por qué.",
+          ],
+          en: [
+            "Finds what depends on each file before moving it.",
+            "Repairs shortcuts, REAPER projects and git worktrees, then checks the result.",
+            "What it cannot verify does not move, and it says why.",
+          ],
+        },
+      },
+      {
+        title: { es: "Sin sustos", en: "No surprises" },
+        items: {
+          es: [
+            "Nada se borra en el momento: pasa por una carpeta de revisión y por la Papelera.",
+            "Las decisiones se aplican por lotes, tras un resumen que se puede corregir.",
+            "Cada cambio queda anotado y se puede deshacer.",
+            "Sin cuenta, sin telemetría y sin subir nada.",
+          ],
+          en: [
+            "Nothing is deleted on the spot: it goes through a review folder and the Recycle Bin.",
+            "Decisions are applied in batches, after a summary you can correct.",
+            "Every change is recorded and can be undone.",
+            "No account, no telemetry and no uploads.",
+          ],
+        },
+      },
+    ],
+    stack: ["Rust", "Tauri 2", "Svelte 5", "TypeScript", "SQLite"],
+    repo: "asanzhuerta/SwipeSort",
+    links: [{ label: { es: "Probar la maqueta", en: "Try the mock-up" }, href: "/projects/swipesort/maqueta.html" }],
+    platforms: { es: ["Windows"], en: ["Windows"] },
+    licence: "MIT",
+    tags: { es: ["Rust", "Tauri", "archivos", "duplicados"], en: ["Rust", "Tauri", "files", "duplicates"] },
+    screenshots: [
+      swipeSortShot(
+        "carta",
+        {
+          es: "Maqueta de SwipeSort: carta con una foto de una playa, su tamaño y fecha, el aviso de que es la única copia y la carpeta propuesta; debajo, los botones Fuera, Luego, Mover y Se queda.",
+          en: "SwipeSort mock-up: a card with a beach photo, its size and date, a note saying it is the only copy and the suggested folder; below, the Out, Later, Move and Keep buttons.",
+        },
+        { es: "Cada archivo es una carta con su contexto y un destino propuesto.", en: "Every file is a card with its context and a suggested folder." },
+      ),
+      swipeSortShot(
+        "duplicado",
+        {
+          es: "Maqueta: el mismo PDF en dos carpetas, marcado como A y B, con B señalado como mejor colocado.",
+          en: "Mock-up: the same PDF in two folders, labelled A and B, with B marked as better placed.",
+        },
+        { es: "Duplicados lado a lado para elegir con cuál quedarse.", en: "Duplicates side by side, to choose which one stays." },
+      ),
+      swipeSortShot(
+        "proyecto",
+        {
+          es: "Maqueta: un proyecto de REAPER con sus audios y nueve sin usar, bloqueado porque un plugin guarda rutas que no se pueden reparar.",
+          en: "Mock-up: a REAPER project with its audio files and nine unused ones, blocked because a plugin stores paths that cannot be repaired.",
+        },
+        { es: "Un proyecto se bloquea si moverlo lo rompería, y dice por qué.", en: "A project is blocked when moving it would break it, and it says why." },
+      ),
+      swipeSortShot(
+        "resumen",
+        {
+          es: "Maqueta: resumen del lote con diez decisiones, cada una con su destino y un botón para cambiarla.",
+          en: "Mock-up: batch summary with ten decisions, each with its destination and a button to change it.",
+        },
+        { es: "Nada se aplica hasta revisar el lote.", en: "Nothing is applied until the batch is reviewed." },
+      ),
+    ],
+    notice: {
+      es: "SwipeSort está en fase de diseño y todavía no se puede descargar. Las imágenes son de una maqueta con archivos inventados.",
+      en: "SwipeSort is at the design stage and cannot be downloaded yet. The pictures show a mock-up with invented files.",
     },
   },
   {
