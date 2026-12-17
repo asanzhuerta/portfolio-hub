@@ -12,6 +12,7 @@ npm run build        # build de producción
 npm run lint
 npm run cv           # compila el CV (XeLaTeX)
 npm run screenshots  # logo y capturas de Cover_Maker desde su repo
+npm run swipesort    # logo, capturas y maqueta de SwipeSort desde su repo
 ```
 
 ## Idiomas

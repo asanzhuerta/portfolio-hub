@@ -1,8 +1,8 @@
 import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 
 // Cover_Maker's own type ("Tape & Console"): Archivo SemiExpanded for display,
-// IBM Plex Sans and Mono for text and labels. Only its card and page load them,
-// through the `.theme-tape` scope in globals.css.
+// IBM Plex Sans and Mono for text and labels. SwipeSort shares it. Only their cards
+// and pages load them, through the theme scopes in globals.css.
 const archivo = Archivo({
   variable: "--font-tape-display",
   subsets: ["latin"],

@@ -183,7 +183,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
 
   return (
     // A project can carry its own look (Cover_Maker: "Tape & Console", see globals.css).
-    <article className={`relative flex flex-col gap-24 pb-28 pt-16 sm:pt-24 ${project.theme === "theme-tape" ? `theme-tape ${tapeFonts}` : ""}`}>
+    <article className={`relative flex flex-col gap-24 pb-28 pt-16 sm:pt-24 ${project.theme ? `${project.theme} ${tapeFonts}` : ""}`}>
       <header className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto]">
         <div className="flex flex-col gap-8">
           {project.kicker && (
@@ -207,6 +207,11 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
                 {project.version && (
                   <span className="rounded border border-accent/50 bg-accent/10 px-2 py-0.5 normal-case text-accent">
                     <span className="sr-only">{t.project.version} </span>v{project.version}
+                  </span>
+                )}
+                {project.status && (
+                  <span className="rounded border border-accent/50 bg-accent/10 px-2 py-0.5 normal-case text-accent">
+                    {project.status[lang]}
                   </span>
                 )}
                 <span>

@@ -41,9 +41,11 @@ body {
 
 /* Cover_Maker's "Tape & Console" look, scoped to its card and project page: warm
    near-black, cream text, signal-orange accent, Archivo SemiExpanded and IBM Plex
-   (the font variables come from lib/tapeFonts.ts). The rest of the site keeps
+   (the font variables come from lib/tapeFonts.ts). SwipeSort belongs to the same
+   family and only changes the accent (see .theme-deck). The rest of the site keeps
    Signal Blue. */
-.theme-tape {
+.theme-tape,
+.theme-deck {
   --background: #0c0b0a;
   --surface: rgb(21 19 15 / 0.82);
   --surface-raised: #1d1a16;
@@ -61,11 +63,23 @@ body {
   font-family: var(--font-tape-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
-.theme-tape .font-display {
+.theme-deck {
+  --accent: #3ddbb0;
+  --accent-strong: #12a581;
+}
+
+/* White on mint is hard to read. */
+.theme-deck .hover\:bg-accent:hover {
+  color: #07231b;
+}
+
+.theme-tape .font-display,
+.theme-deck .font-display {
   font-stretch: 112.5%;
 }
 
-.theme-tape ::selection {
+.theme-tape ::selection,
+.theme-deck ::selection {
   background: var(--accent);
   color: #0c0b0a;
 }
@@ -73,6 +87,10 @@ body {
 /* Before the ink loads, the Cover_Maker page starts warm instead of cobalt. */
 html:has(article.theme-tape) {
   background: radial-gradient(ellipse at 70% 20%, #2a1409 0%, transparent 55%) fixed, #0c0b0a;
+}
+
+html:has(article.theme-deck) {
+  background: radial-gradient(ellipse at 70% 20%, #0a2a21 0%, transparent 55%) fixed, #0c0b0a;
 }
 
 ::selection {

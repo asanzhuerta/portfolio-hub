@@ -6,7 +6,7 @@ import { ogImage, ogSize } from "@/lib/og";
 
 export const size = ogSize;
 export const contentType = "image/png";
-export const alt = "Cover_Maker";
+export const alt = "Alejandro Sanz Huerta";
 
 export function generateStaticParams() {
   return locales.flatMap((lang) => projects.map((project) => ({ lang, slug: project.slug })));
